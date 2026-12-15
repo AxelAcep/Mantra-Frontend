@@ -98,6 +98,7 @@ export interface FollowUpResponse {
   totalBastPAC?: number | null;
   totalBastFire?: number | null;
   totalBastBattery?: number | null;
+  bastCreated: boolean;
   kondisiPengantaran?: "SEBELUM_DP" | "SESUDAH_DP" | null;
   logs: LogFollowUp[];
   logAktivitas: LogFollowUp[];

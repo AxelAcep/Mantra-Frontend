@@ -12,6 +12,7 @@ interface InputTotalBastFollowUpProps {
   totalBastPAC: number | null | undefined;
   totalBastFire: number | null | undefined;
   totalBastBattery?: number | null | undefined;
+  bastCreated: boolean;
   canInput: boolean;
   onUpdated: () => void;
 }
@@ -23,6 +24,7 @@ export default function InputTotalBastFollowUp({
   totalBastPAC,
   totalBastFire,
   totalBastBattery,
+  bastCreated,
   canInput,
   onUpdated,
 }: InputTotalBastFollowUpProps) {
@@ -68,7 +70,7 @@ export default function InputTotalBastFollowUp({
       } else {
         await inputBASTFollowup(trackingId, { total_bast: value });
       }
-      await queryClient.invalidateQueries({ queryKey: ["penawaran-detail", trackingId] });
+      void queryClient.invalidateQueries({ queryKey: ["penawaran-detail", trackingId] });
       onUpdated();
     } catch (err: any) {
       setError(err.message ?? "Gagal update Total BAST.");
@@ -106,7 +108,7 @@ export default function InputTotalBastFollowUp({
       </div>
 
       <div className="p-4">
-        {canInput ? (
+        {canInput && !bastCreated ? (
           <div className="flex flex-wrap items-end gap-3">
             {isMulti ? (
               <>

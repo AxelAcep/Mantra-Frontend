@@ -305,6 +305,7 @@ export default function Step5({
                 totalBastPAC={data.totalBastPAC}
                 totalBastFire={data.totalBastFire}
                 totalBastBattery={data.totalBastBattery}
+                bastCreated={data.bastCreated}
                 canInput={isAdminProyekOrBerwenang}
                 onUpdated={refetch}
               />
