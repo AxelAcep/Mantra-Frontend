@@ -9,6 +9,8 @@ import type { Mode } from "./index";
 
 const JENIS_LABEL: Record<string, string> = {
   PAC_MONTAIR: "PAC Montair",
+  PAC_FLAKTGROUP: "PAC Flaktgroup",
+  SPAREPART_DAN_LAIN_LAIN: "Sparepart dan lain-lain",
   GENERATOR: "Generator",
   FIRE_PRO: "Fire Pro",
   CONVENTIONAL_SYS: "Conventional Sys",

@@ -15,6 +15,8 @@ import {
 
 type JenisPenawaran =
   | "PAC Montair"
+  | "PAC Flaktgroup"
+  | "Sparepart dan lain-lain"
   | "Generator FirePro"
   | "Conventional Sys"
   | "Addressable Sys"
@@ -26,6 +28,8 @@ type JenisPenawaran =
 
 const JENIS_PENAWARAN_OPTIONS: JenisPenawaran[] = [
   "PAC Montair",
+  "PAC Flaktgroup",
+  "Sparepart dan lain-lain",
   "Generator FirePro",
   "Conventional Sys",
   "Addressable Sys",

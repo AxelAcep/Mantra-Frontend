@@ -171,9 +171,9 @@ export async function konfirmasiDokumenPO(
 export async function batalkanFollowUp(
   trackingId: string,
   alasan: string,
-): Promise<FollowUpResponse> {
+): Promise<void> {
   const res = await fetchClient(
-    `/tracking-penawaran/${trackingId}/follow-up/batalkan`,
+    `/tracking-penawaran/${trackingId}/case-closed`,
     {
       method: "PATCH",
       headers: authHeaders(),
@@ -186,8 +186,6 @@ export async function batalkanFollowUp(
       errorData.error ?? "Gagal membatalkan permintaan penawaran.",
     );
   }
-  const json = await res.json();
-  return json.data;
 }
 
 export async function uploadDokumenFollowUp(

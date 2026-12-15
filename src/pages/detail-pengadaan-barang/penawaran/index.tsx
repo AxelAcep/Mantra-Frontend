@@ -18,8 +18,10 @@ import { Button } from "@/components/ui/button";
 import { useDetailPenawaran } from "@/hooks/use-penawaran";
 import { usePreloadBoQ } from "@/hooks/use-boq";
 import { useDetailReviewInternal } from "@/hooks/use-review-internal";
-import { useDetailFollowUp } from "@/hooks/use-follow-up";
+import { useDetailFollowUp, useBatalkanFollowUp } from "@/hooks/use-follow-up";
 import { canViewPengadaanStepWithAdminProyek } from "@/utils/step-access";
+
+import BatalkanPermintaanCard from "./step5/BatalkanPermintaanCard";
 
 // ── Helpers ────────────────────────────────────────────────────────────────
 function getUserInfo() {
@@ -166,6 +168,14 @@ export default function PenawaranPage() {
 
   // ── Data & Mutations ───────────────────────────────────────────────────
   const { data: penawaran, isLoading } = useDetailPenawaran(trackingId);
+  const closeMutation = useBatalkanFollowUp(trackingId);
+  const isCaseClosed = penawaran?.status === "DIBATALKAN";
+  const canClose = !!penawaran && !isCaseClosed && penawaran.status !== "SELESAI" &&
+    ["PERMINTAAN_MASUK", "PENYUSUNAN_BOQ", "REVIEW_INTERNAL", "PERSETUJUAN_MANAJEMEN", "FOLLOW_UP"].includes(penawaran.stepSaatIni) &&
+    activeStep <= 5 &&
+    (userInfo.role === "MASTER" ||
+      ["MANAGER_OPERASIONAL", "DIREKTUR", "KOMISARIS"].includes(userInfo.divisi));
+
   const { data: boqData } = usePreloadBoQ(trackingId);
   // Dipakai buat cek "Admin Proyek" (step 6/7/8) — bukan divisi tetap, tapi
   // pegawai spesifik yang di-assign ke tracking ini lewat AssignAdminProyek.
@@ -336,8 +346,23 @@ export default function PenawaranPage() {
           }}
         />
 
+        {isCaseClosed && (
+          <div className="p-4 bg-red-50 border border-red-100 rounded-xl text-sm text-red-700">
+            Penawaran sudah Case Closed. Riwayat tetap dapat dilihat, tetapi penawaran tidak bisa dilanjutkan.
+          </div>
+        )}
+        {canClose && (
+          <BatalkanPermintaanCard
+            isBatalkan={closeMutation.isPending}
+            onConfirm={(alasan) => closeMutation.mutate(alasan)}
+          />
+        )}
+        {closeMutation.isError && (
+          <p role="alert" className="text-sm text-red-600">{closeMutation.error.message}</p>
+        )}
+
         {/* Step Content */}
-        <div className="bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
+        <fieldset disabled={isCaseClosed} className="min-w-0 bg-white p-6 rounded-xl border border-gray-100 shadow-sm">
           {isStepBlocked(activeStep) ? (
             <StepRestricted
               currentStepName={getStepName(penawaran?.stepSaatIni)}
@@ -384,7 +409,7 @@ export default function PenawaranPage() {
               {activeStep === 9 && <Step8 trackingId={trackingId} />}
             </>
           )}
-        </div>
+        </fieldset>
 
         {/* <>
           {activeStep === 1 && (

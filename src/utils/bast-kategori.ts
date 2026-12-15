@@ -2,7 +2,7 @@ export type KategoriBast = "PAC" | "FIRE" | "BATTERY" | "UMUM";
 
 // Sama persis logikanya dengan backend (models.DetectBastKategori) — 3 grup
 // garansi pengadaan:
-//   PAC    : PAC Montair, Chiller, AC Split/Standing  (garansi 12/2)
+//   PAC    : PAC Montair, PAC Flaktgroup, Sparepart dan lain-lain, Chiller, AC Split/Standing  (garansi 12/2)
 //   FIRE   : Generator FirePro, Conventional Sys, Addressable Sys,
 //            Stand Alone/BTA                          (garansi firepro)
 //   BATTERY: Battery, UPS                             (garansi 4/2)
@@ -19,7 +19,13 @@ export function detectBastKategori(jenisPenawaran: string[] | undefined | null):
 
   const hasPAC = list.some((j) => {
     const n = normalize(j);
-    return n.includes("pac montair") || n.includes("chiller") || n.includes("ac split");
+    return (
+      n.includes("pac montair") ||
+      n.includes("pac flaktgroup") ||
+      n.includes("sparepart") ||
+      n.includes("chiller") ||
+      n.includes("ac split")
+    );
   });
   const hasFire = list.some((j) => {
     const n = normalize(j);

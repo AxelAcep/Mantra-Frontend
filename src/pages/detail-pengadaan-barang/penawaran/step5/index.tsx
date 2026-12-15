@@ -5,7 +5,6 @@ import {
   useUpdateStatusFollowUp,
   useUploadDokumenFollowUp,
   useDeleteDokumenFollowUp,
-  useBatalkanFollowUp,
   useKonfirmasiDokumenPO,
 } from "@/hooks/use-follow-up";
 import ApprovalSectionFollowUp from "./ApprovalSectionFollowUp";
@@ -15,7 +14,6 @@ import AdminProyekUpload from "./AdminProyekUpload";
 import ManagerProyekCard from "./AssignAdminProyekCard";
 import InputTotalBastFollowUp from "./InputTotalBastFollowUp";
 import KondisiPengantaranCard from "./KondisiPengantaranCard";
-import BatalkanPermintaanCard from "./BatalkanPermintaanCard";
 import { detectBastKategori } from "@/utils/bast-kategori";
 
 interface Step5Props {
@@ -63,7 +61,6 @@ export default function Step5({
   const updateStatusMut = useUpdateStatusFollowUp(trackingId);
   const uploadMut = useUploadDokumenFollowUp(trackingId);
   const deleteMut = useDeleteDokumenFollowUp(trackingId);
-  const batalkanMut = useBatalkanFollowUp(trackingId);
   const konfirmasiDokumenPOMut = useKonfirmasiDokumenPO(trackingId);
 
   const { pegawaiId, divisi, role } = getUserInfo();
@@ -72,12 +69,6 @@ export default function Step5({
     divisi === "DIREKTUR" || divisi === "KOMISARIS";
 
   const isManagerOps = divisi === "MANAGER_OPERASIONAL" || role === "MASTER";
-  const isBerwenangBatalkan =
-    divisi === "MANAGER_OPERASIONAL" ||
-    divisi === "DIREKTUR" ||
-    divisi === "KOMISARIS" ||
-    role === "MASTER";
-  const canBatalkan = isBerwenangBatalkan && data?.status === "ON_PROGRESS";
   const isSalesPIC = data
     ? pegawaiId === data.salesId && divisi !== "ADMIN_SEKERTARIS" && divisi !== "ADMIN_SEKERTARIAT"
     : false;
@@ -259,13 +250,6 @@ export default function Step5({
             Permintaan penawaran ini sudah Case Closed dan tidak bisa
             dilanjutkan lagi.
           </div>
-        )}
-
-        {canBatalkan && (
-          <BatalkanPermintaanCard
-            isBatalkan={batalkanMut.isPending}
-            onConfirm={(alasan) => batalkanMut.mutate(alasan)}
-          />
         )}
 
         <ApprovalSectionFollowUp

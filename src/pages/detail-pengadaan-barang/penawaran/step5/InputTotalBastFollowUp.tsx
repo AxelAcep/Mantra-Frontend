@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, useEffect } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { ClipboardCheck, CheckCircle2 } from "lucide-react";
 import { inputBASTFollowup } from "@/services/follow-up.services";
 import { detectBastKategori } from "@/utils/bast-kategori";
@@ -27,6 +28,7 @@ export default function InputTotalBastFollowUp({
 }: InputTotalBastFollowUpProps) {
   // >1 kategori garansi terdeteksi (PAC/FIRE/BATTERY, maksimal 3) -> input
   // terpisah per kategori. Kalau cuma 1 kategori / gak ada -> 1 input generik.
+  const queryClient = useQueryClient();
   const kategoriList = detectBastKategori(jenisPenawaran);
   const isMulti = kategoriList.length > 1;
   const hasPAC = kategoriList.includes("PAC");
@@ -66,6 +68,7 @@ export default function InputTotalBastFollowUp({
       } else {
         await inputBASTFollowup(trackingId, { total_bast: value });
       }
+      await queryClient.invalidateQueries({ queryKey: ["penawaran-detail", trackingId] });
       onUpdated();
     } catch (err: any) {
       setError(err.message ?? "Gagal update Total BAST.");

@@ -98,6 +98,9 @@ export function useBatalkanFollowUp(trackingId: string) {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["penawaran-detail", trackingId] });
       qc.invalidateQueries({ queryKey: ["follow-up-detail", trackingId] });
+      qc.invalidateQueries({ queryKey: ["penawaran-list"] });
+      qc.invalidateQueries({ queryKey: ["penawaran-list-aktif"] });
+      qc.invalidateQueries({ queryKey: ["penawaran-list-riwayat"] });
     },
     onError: (error: Error) => {
       console.error("Batalkan follow up failed:", error.message);
